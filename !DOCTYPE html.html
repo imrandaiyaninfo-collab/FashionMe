@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fashion Me</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: yellow;
+        color: black;
+    }
+
+    header {
+        text-align: center;
+        padding: 15px;
+        background: #ffd700;
+    }
+
+    .btn {
+        margin: 5px;
+        padding: 10px 15px;
+        border: none;
+        cursor: pointer;
+        background: black;
+        color: yellow;
+        font-weight: bold;
+        border-radius: 5px;
+        text-decoration: none;
+    }
+
+    .container {
+        padding: 20px;
+        text-align: center;
+    }
+
+    .card {
+        background: #fff3a0;
+        padding: 15px;
+        margin: 10px auto;
+        border-radius: 10px;
+        max-width: 700px;
+        text-align: left;
+    }
+
+    .card h3 {
+        text-align: center;
+    }
+
+    /* Chatbox */
+    .chatbox {
+        position: fixed;
+        left: 20px;
+        bottom: 90px;
+        width: 260px;
+        background: green;
+        color: white;
+        border-radius: 10px;
+        padding: 10px;
+    }
+
+    .chatbox input {
+        width: 100%;
+        padding: 6px;
+        margin-top: 5px;
+        border: none;
+        border-radius: 5px;
+    }
+
+    .chatbox button {
+        width: 100%;
+        margin-top: 5px;
+        padding: 8px;
+        border: none;
+        background: black;
+        color: yellow;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    /* WhatsApp Button */
+    .whatsapp {
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        background: green;
+        color: white;
+        padding: 12px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-size: 18px;
+    }
+
+    /* Top Button */
+    #topBtn {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        display: none;
+        background: black;
+        color: yellow;
+        padding: 10px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Fashion Me</h1>
+    <p>Owner: Imran Siddiqui | 📍 Mahim, Mumbai</p>
+
+    <button class="btn" onclick="setEnglish()">English</button>
+    <button class="btn" onclick="setHindi()">हिंदी</button>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h3 id="welcome">Welcome to Fashion Me</h3>
+        <p id="desc">
+            Fashion Me is a modern clothing store offering stylish, trendy, and affordable fashion wear for men and youth.
+        </p>
+    </div>
+
+    <!-- Jeans -->
+    <div class="card">
+        <h3>👖 Jeans Collection</h3>
+        <p>
+            Premium quality denim jeans with perfect fitting and comfort.<br><br>
+            ✔ Slim Fit Jeans<br>
+            ✔ Regular Fit Jeans<br>
+            ✔ Stretchable Denim<br>
+            ✔ Trendy Fashion Jeans<br><br>
+            Suitable for casual wear, outings, and daily fashion style.
+        </p>
+    </div>
+
+    <!-- T-Shirts -->
+    <div class="card">
+        <h3>👕 T-Shirts</h3>
+        <p>
+            Stylish and comfortable T-Shirts for every occasion.<br><br>
+            ✔ Printed T-Shirts<br>
+            ✔ Plain Cotton T-Shirts<br>
+            ✔ Oversized Streetwear<br>
+            ✔ Polo T-Shirts<br><br>
+            Best for daily wear, college, and casual outings.
+        </p>
+    </div>
+
+    <!-- Shirts -->
+    <div class="card">
+        <h3>👔 Shirts Collection</h3>
+        <p>
+            Formal and casual shirts designed for elegance and comfort.<br><br>
+            ✔ Formal Office Shirts<br>
+            ✔ Casual Check Shirts<br>
+            ✔ Party Wear Shirts<br><br>
+            Perfect for office, meetings, and events.
+        </p>
+    </div>
+
+    <!-- Ethnic Wear -->
+    <div class="card">
+        <h3>🧵 Ethnic Wear</h3>
+        <p>
+            Traditional Indian wear with modern touch.<br><br>
+            ✔ Kurta Sets<br>
+            ✔ Festive Wear<br>
+            ✔ Wedding Collection<br><br>
+            Ideal for festivals, weddings, and cultural events.
+        </p>
+    </div>
+
+    <!-- Accessories -->
+    <div class="card">
+        <h3>🧢 Fashion Accessories</h3>
+        <p>
+            Complete your style with trendy accessories.<br><br>
+            ✔ Belts<br>
+            ✔ Caps<br>
+            ✔ Wallets<br>
+            ✔ Fashion Add-ons
+        </p>
+    </div>
+
+    <!-- Order -->
+    <div class="card" style="text-align:center;">
+        <h3>🛒 Order Online</h3>
+        <a href="https://wa.me/917318258052" class="btn" target="_blank">
+            Order via WhatsApp
+        </a>
+    </div>
+
+</div>
+
+<!-- Chatbox -->
+<div class="chatbox">
+    <p>💬 Chat with us</p>
+    <input type="text" id="msg" placeholder="Type your message...">
+    <button onclick="sendMsg()">Send via WhatsApp</button>
+</div>
+
+<!-- WhatsApp Button -->
+<a href="https://wa.me/917318258052" class="whatsapp" target="_blank">
+    💬
+</a>
+
+<!-- Top Button -->
+<div id="topBtn" onclick="scrollToTop()">⬆</div>
+
+<script>
+function setEnglish() {
+    document.getElementById("welcome").innerText = "Welcome to Fashion Me";
+    document.getElementById("desc").innerText = "Fashion Me offers stylish and affordable clothing for all occasions.";
+}
+
+function setHindi() {
+    document.getElementById("welcome").innerText = "फैशन मी में आपका स्वागत है";
+    document.getElementById("desc").innerText = "फैशन मी हर अवसर के लिए स्टाइलिश और किफायती कपड़े प्रदान करता है।";
+}
+
+// WhatsApp Chatbox
+function sendMsg() {
+    let msg = document.getElementById("msg").value;
+    let url = "https://wa.me/917318258052?text=" + encodeURIComponent(msg);
+    window.open(url, '_blank');
+}
+
+// Scroll
+window.onscroll = function() {
+    document.getElementById("topBtn").style.display =
+    document.documentElement.scrollTop > 100 ? "block" : "none";
+};
+
+function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
